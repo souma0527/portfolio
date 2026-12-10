@@ -576,3 +576,64 @@ main, .footer { position: relative; }
 .photo-viewer__image { max-width: min(1100px, calc(100vw - 48px)); max-height: 72dvh; object-fit: contain; border-radius: 6px; }
 .photo-viewer__caption { text-align: center; font-size: .85rem; }
 .photo-viewer__close { justify-self: end; min-width: 44px; min-height: 44px; border: 1px solid #999; border-radius: 50%; background: #181818; font-size: 1.5rem; cursor: pointer; }
+
+/* The fixed backdrop keeps its composition while the portfolio scrolls. */
+.site-graphic {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 72% 35%, #22291d, #101110 72%);
+}
+.site-graphic__grid {
+  position: absolute;
+  inset: -20%;
+  background:
+    repeating-linear-gradient(90deg, #a6e45626 0 1px, transparent 1px 70px),
+    repeating-linear-gradient(0deg, #a6e45626 0 1px, transparent 1px 70px);
+  transform: rotate(-16deg) scale(1.16);
+}
+.site-graphic__panel, .site-graphic__trace {
+  position: absolute;
+  inset: -14%;
+}
+.site-graphic__panel--lime {
+  background: #a9ed4e;
+  clip-path: polygon(0 21%, 19% 21%, 31% 9%, 42% 9%, 56% 0, 67% 0, 34% 30%, 22% 30%, 12% 40%, 0 40%, 0 76%, 11% 66%, 26% 66%, 12% 82%, 0 82%);
+  opacity: .36;
+}
+.site-graphic__panel--deep {
+  background: #739543;
+  clip-path: polygon(100% 21%, 81% 36%, 71% 36%, 60% 50%, 66% 50%, 77% 44%, 94% 44%, 100% 39%, 100% 69%, 85% 69%, 67% 89%, 57% 89%, 45% 100%, 68% 100%, 90% 82%, 100% 82%);
+  opacity: .55;
+}
+.site-graphic__trace {
+  background: repeating-linear-gradient(135deg, transparent 0 57px, #d6ff9f62 58px 59px, transparent 60px 119px);
+  clip-path: polygon(27% 0, 54% 0, 34% 37%, 77% 37%, 100% 56%, 100% 77%, 68% 52%, 33% 52%, 0 82%, 0 67%, 26% 42%);
+  opacity: .38;
+}
+/* Keep movement visible in the gutters, with a readable surface behind content. */
+.hero__copy { padding: clamp(12px, 2.5vw, 28px); background: rgb(16 17 16 / .87); border-radius: var(--radius); }
+.section > .container { background: rgb(16 17 16 / .90); }
+.section--alt > .container { background: rgb(21 23 21 / .90); }
+@media (prefers-reduced-motion: no-preference) {
+  .site-graphic__grid { animation: backdrop-grid 22s linear infinite alternate; }
+  .site-graphic__panel--lime { animation: backdrop-panel 9s cubic-bezier(.55,.12,.25,1) infinite alternate; }
+  .site-graphic__panel--deep { animation: backdrop-panel 12s -4s ease-in-out infinite alternate-reverse; }
+  .site-graphic__trace { animation: backdrop-trace 6.4s infinite; }
+}
+@keyframes backdrop-grid {
+  from { transform: translate(-32px, 24px) rotate(-16deg) scale(1.16); }
+  to { transform: translate(32px, -24px) rotate(-16deg) scale(1.16); }
+}
+@keyframes backdrop-panel {
+  0%, 16% { transform: translate(-5%, 5%); }
+  41%, 52% { transform: translate(5%, -2%); }
+  79%, 100% { transform: translate(11%, -8%); }
+}
+@keyframes backdrop-trace {
+  0%, 100% { transform: translate(-3%, 3%); opacity: .27; }
+  42% { transform: translate(1%, -1%); opacity: .5; }
+  74% { transform: translate(5%, -5%); opacity: .28; }
+}

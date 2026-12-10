@@ -12,10 +12,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=photo-viewer">
+  <link rel="stylesheet" href="css/style.css?v=graphic-backdrop">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <!-- 背景グラフィックは全セクションで共有する。 -->
+  <div class="site-graphic" aria-hidden="true">
+    <div class="site-graphic__grid"></div>
+    <div class="site-graphic__panel site-graphic__panel--lime"></div>
+    <div class="site-graphic__panel site-graphic__panel--deep"></div>
+    <div class="site-graphic__trace"></div>
+  </div>
 
   <!-- ===== ナビゲーション ===== -->
   <header class="nav" id="nav">
