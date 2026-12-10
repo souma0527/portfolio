@@ -540,3 +540,31 @@ main, .footer { position: relative; }
   .hero__content { grid-template-columns: 1fr; }
   .hero__art { min-height: 0; padding: 20px 16px; }
 }
+
+/* 緑の色面が斜めに入り、走査線がゲーム画面を横切る。 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__art::before { animation: graphic-panel-in 950ms cubic-bezier(.2,.75,.3,1) both; }
+  .hero__art::after { animation: graphic-panel-in 850ms 140ms cubic-bezier(.2,.75,.3,1) both; }
+  .hero__art img { animation: graphic-image-in 820ms 230ms cubic-bezier(.2,.75,.3,1) both; }
+  .hero__scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(126deg, transparent 44%, #b3f35600 46%, #b3f35788 49%, #f1ffd9ab 50%, transparent 53%);
+    mix-blend-mode: screen;
+    animation: graphic-scan 5s 420ms infinite both;
+  }
+}
+@keyframes graphic-panel-in {
+  from { transform: translate(-34%, 26%); opacity: 0; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes graphic-image-in {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: .5; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes graphic-scan {
+  0% { transform: translateX(-115%); opacity: 0; }
+  5% { opacity: .85; }
+  28%, 100% { transform: translateX(115%); opacity: 0; }
+}
