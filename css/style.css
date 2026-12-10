@@ -647,26 +647,28 @@ main, .footer { position: relative; }
   .about__portrait { width: min(145px, 45vw); }
 }
 
-/* A light editorial spread groups the portrait, story, and facts on one page. */
+/* The profile spread groups the portrait, story, and facts on one page. */
 .profile-spread {
   display: grid;
   grid-template-columns: minmax(180px, .75fr) minmax(0, 1.65fr);
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
   padding: clamp(20px, 5vw, 62px);
-  background: #f4f1e8;
-  color: #1b241b;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  color: var(--text);
 }
 .profile-spread .about__portrait { width: 100%; border: 0; border-radius: 2px; }
 .profile-spread .about__text { display: block; }
-.profile-spread .section__title { margin: 0 0 18px; color: #43583a; font-size: .94rem; font-weight: 700; }
-.profile-spread .profile-spread__name { margin: 0 0 22px; color: #1b241b; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1.12; font-weight: 700; }
-.profile-spread .profile-spread__copy { max-width: 39em; color: #2f392e; font-size: clamp(.92rem, 1.5vw, 1.04rem); line-height: 1.85; }
+.profile-spread .section__title { margin: 0 0 18px; color: var(--accent); font-size: .94rem; font-weight: 700; }
+.profile-spread .profile-spread__name { margin: 0 0 22px; color: var(--text); font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1.12; font-weight: 700; }
+.profile-spread .profile-spread__copy { max-width: 39em; color: var(--text); font-size: clamp(.92rem, 1.5vw, 1.04rem); line-height: 1.85; }
 .profile-spread .profile-spread__copy + .profile-spread__copy { margin-top: 1em; }
-.profile-spread .about__facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin: 0; padding-top: 18px; border-top: 1px solid #aeb9a7; }
+.profile-spread .about__facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line-strong); }
 .profile-spread .fact { padding: 0; border: 0; border-radius: 0; background: transparent; }
-.profile-spread .fact dt { color: #465c3f; }
-.profile-spread .fact dd { color: #1b241b; font-size: .9rem; line-height: 1.55; }
+.profile-spread .fact dt { color: var(--accent); }
+.profile-spread .fact dd { color: var(--text); font-size: .9rem; line-height: 1.55; }
 @media (max-width: 760px) {
   .profile-spread { grid-template-columns: 1fr; gap: 22px; }
   .profile-spread .about__portrait { width: min(190px, 64%); }
