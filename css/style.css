@@ -674,3 +674,15 @@ main, .footer { position: relative; }
   .profile-spread .about__portrait { width: min(190px, 64%); }
   .profile-spread .about__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 }
+
+/* プロフィールは罫線で区切り、長い回答も折り返しやすくする。 */
+.profile-details { grid-column: 1 / -1; border-top: 1px solid var(--line-strong); padding-top: 19px; }
+.profile-details h3 { color: var(--text); font-size: 1.16rem; margin-bottom: 9px; }
+.profile-details__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(18px, 5vw, 50px); }
+.profile-details__list > div { display: grid; grid-template-columns: minmax(7ch, 105px) minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.profile-details__list dt { color: var(--accent); font: 600 .78rem/1.5 var(--mono); }
+.profile-details__list dd { color: var(--text); font-size: .92rem; line-height: 1.65; }
+@media (max-width: 760px) {
+  .profile-details__list { grid-template-columns: 1fr; }
+  .profile-details__list > div { grid-template-columns: 84px minmax(0, 1fr); }
+}

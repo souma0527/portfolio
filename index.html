@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=profile-dark">
+  <link rel="stylesheet" href="css/style.css?v=profile-details">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -80,12 +80,21 @@
             <p class="profile-spread__copy">HAL東京でゲーム制作を学んでいます。自作エンジンでは、物体の表示が遅れる場面を再現し、カメラの動きをそろえて修正前後の画像を比べました。</p>
             <p class="profile-spread__copy">チームで作ったDollyFrameでは、プレイしながら足場を置き、その場で保存できるマップエディターを担当しました。動かして確かめながら作るのが好きです。</p>
           </div>
-          <dl class="about__facts">
-              <div class="fact"><dt>所属</dt><dd>HAL東京 ゲーム4年制学科 3年</dd></div>
-              <div class="fact"><dt>志望職種</dt><dd>ゲームプログラマー</dd></div>
-              <div class="fact"><dt>得意分野</dt><dd>グラフィックス / エンジン</dd></div>
-              <div class="fact"><dt>卒業予定</dt><dd>2028年3月</dd></div>
+          <!-- 基本情報と、制作に表れる人柄をまとめる。 -->
+          <section class="profile-details" aria-labelledby="profile-details-title">
+            <h3 id="profile-details-title">プロフィール</h3>
+            <dl class="profile-details__list">
+              <div><dt>Name</dt><dd>小澤 颯真 / Soma Ozawa</dd></div>
+              <div><dt>School</dt><dd>HAL東京 ゲーム4年制学科 3年</dd></div>
+              <div><dt>Role</dt><dd>ゲームプログラマー志望</dd></div>
+              <div><dt>Graduation</dt><dd>2028年3月 卒業予定</dd></div>
+              <div><dt>Focus</dt><dd>リアルタイムグラフィックス、ゲームエンジン、制作ツール</dd></div>
+              <div><dt>Hobby</dt><dd>展示会・祭り、神社仏閣巡り、グランピング、砲丸投げ</dd></div>
+              <div><dt>Favorite</dt><dd>ChroNoiR（叶・葛葉）。周年イベントやコラボカフェにも足を運びます。</dd></div>
+              <div><dt>Personality</dt><dd>気になったことはまず動かして確かめ、結果を見ながら少しずつ改善するタイプです。</dd></div>
+              <div><dt>Motivation</dt><dd>ゲームの「見て気持ちいい」を支える描画の仕組みと、仲間が試行錯誤しやすい制作ツールを作りたいです。</dd></div>
             </dl>
+          </section>
         </article>
         <!-- 自己紹介の左右カラムから独立させ、趣味カードは全幅を使う。 -->
         <section class="hobbies" aria-labelledby="hobbies-title">
