@@ -475,3 +475,11 @@ main, .footer { position: relative; }
   .engine-flow { grid-template-columns: 1fr; }
   .bench-chart > div { gap: 5px; }
 }
+
+/* Preview photos fit beside the folder title and disappear when the gallery opens. */
+.hobby__previews { display: flex; flex: none; gap: 4px; margin-inline-start: auto; }
+.hobby__previews img { width: clamp(32px, 10vw, 52px); aspect-ratio: 1; object-fit: cover; border-radius: 5px; }
+.hobby__previews + .hobby__chevron { margin-inline-start: 0; }
+.hobby__album[open] .hobby__previews { display: none; }
+.hobby__album[open] .hobby__chevron { margin-inline-start: auto; }
+@media (max-width: 360px) { .hobby__album summary { gap: 9px; } }
