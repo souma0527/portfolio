@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=profile-portrait">
+  <link rel="stylesheet" href="css/style.css?v=profile-spread">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -72,24 +72,21 @@
     <!-- ===== About ===== -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="section__num">01 / About</p>
-          <h2 class="section__title">自己紹介</h2>
-        </div>
-        <div class="about reveal">
-          <!-- 自己紹介の顔写真は縦横比を保って表示する。 -->
+        <article class="about profile-spread reveal" aria-labelledby="profile-title">
           <img class="about__portrait" src="images/profile-portrait.jpg" alt="小澤颯真の顔写真" width="629" height="758" loading="lazy" decoding="async">
           <div class="about__text">
-            <p>HAL東京でゲーム制作を学んでいます。自作エンジンでは、物体の表示が遅れる場面を再現し、カメラの動きをそろえて修正前後の画像を比べました。</p>
-            <p>チームで作ったDollyFrameでは、プレイしながら足場を置き、その場で保存できるマップエディターを担当しました。動かして確かめながら作るのが好きです。</p>
-            <dl class="about__facts">
+            <h2 class="section__title" id="profile-title">自己紹介</h2>
+            <p class="profile-spread__name">小澤 颯真</p>
+            <p class="profile-spread__copy">HAL東京でゲーム制作を学んでいます。自作エンジンでは、物体の表示が遅れる場面を再現し、カメラの動きをそろえて修正前後の画像を比べました。</p>
+            <p class="profile-spread__copy">チームで作ったDollyFrameでは、プレイしながら足場を置き、その場で保存できるマップエディターを担当しました。動かして確かめながら作るのが好きです。</p>
+          </div>
+          <dl class="about__facts">
               <div class="fact"><dt>所属</dt><dd>HAL東京 ゲーム4年制学科 3年</dd></div>
               <div class="fact"><dt>志望職種</dt><dd>ゲームプログラマー</dd></div>
               <div class="fact"><dt>得意分野</dt><dd>グラフィックス / エンジン</dd></div>
               <div class="fact"><dt>卒業予定</dt><dd>2028年3月</dd></div>
             </dl>
-          </div>
-        </div>
+        </article>
         <!-- 自己紹介の左右カラムから独立させ、趣味カードは全幅を使う。 -->
         <section class="hobbies" aria-labelledby="hobbies-title">
           <h3 class="hobbies__title" id="hobbies-title">制作の外で好きなこと</h3>
