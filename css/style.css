@@ -469,3 +469,74 @@ main, .footer { position: relative; }
 }
 .section { padding-block: clamp(32px, 7vw, 80px); }
 .section > .container, .footer__inner { background: #fff; }
+
+/* ゲーム画面の外側にだけ設計線と斜めの色面を重ねる。 */
+:root {
+  --bg: #101110;
+  --bg-2: #151715;
+  --surface: #191c18;
+  --surface-2: #242822;
+  --line: #3a4136;
+  --line-strong: #686f61;
+  --text: #f3f5ef;
+  --muted: #b7c0b1;
+  --accent: #b3f35f;
+  --accent-rgb: 179, 243, 95;
+}
+.nav.is-scrolled, .nav.is-open, .nav__links { background-color: #101110; }
+@media (min-width: 761px) { .nav__links { background-color: transparent; } }
+.hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 70px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.hero__copy { min-width: 0; }
+.hero__eyebrow { font-size: .83rem; }
+.hero__title { font-size: clamp(2.5rem, 6.6vw, 5.4rem); }
+.hero__lead { max-width: 36em; }
+.hero__art {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 390px;
+  margin: 0;
+  padding: 35px 25px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, #b3f35f22 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, #b3f35f22 0 1px, transparent 1px 26px),
+    #181d16;
+  border: 1px solid #77934f;
+}
+.hero__art::before, .hero__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero__art::before { background: var(--accent); clip-path: polygon(0 0, 41% 0, 21% 21%, 8% 21%, 0 31%, 0 71%, 24% 49%, 61% 49%, 100% 10%, 100% 36%, 47% 92%, 29% 92%, 21% 100%, 0 100%); }
+.hero__art::after { background: #7eb33b; clip-path: polygon(68% 100%, 100% 64%, 100% 86%, 87% 100%); }
+.hero__art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #c1fa8a; }
+.hero__art figcaption { justify-self: start; padding: 3px 12px; background: #141713; color: var(--accent); font-family: var(--mono); font-size: .78rem; }
+.section > .container, .footer__inner { background: var(--bg); }
+.section--alt > .container { background: var(--bg-2); }
+.section__head::after, .hobbies__title::after, .work-case { border-color: var(--accent); }
+.section__head::after, .hobbies__title::after { background: var(--accent); }
+.about__text p, .modal__desc, .points li, .code__note, .chip, .modal__award { color: var(--muted); }
+.btn--primary, .filter.is-active { color: #121710; background: var(--accent); }
+.btn--ghost, .modal__close, .slider__btn, .slider__count, .card__play { background: #171a16; color: var(--text); }
+.hobby, .code { background: var(--surface); }
+.code pre, .tok-c { color: var(--muted); }
+.bench-bar { background: #30382d; }
+.bench-bar--on::before { background: var(--accent); }
+.award, .tl-award { background: var(--accent); color: #121710; }
+@media (max-width: 760px) {
+  .hero__content { grid-template-columns: 1fr; }
+  .hero__art { min-height: 0; padding: 20px 16px; }
+}

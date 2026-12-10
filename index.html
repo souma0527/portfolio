@@ -7,17 +7,15 @@
   <meta name="description" content="ゲーム・グラフィックスプログラマー 小澤 颯真 のポートフォリオ">
   <meta property="og:title" content="小澤 颯真 | Portfolio">
   <meta property="og:description" content="ゲーム・グラフィックスプログラマーのポートフォリオ">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#101110">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191919'/%3E%3Cpath d='M9 11l5 5-5 5M16 21h7' stroke='%23ffffff' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=profile-layout">
+  <link rel="stylesheet" href="css/style.css?v=graphic-theme">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- 水面をビューポートに固定して全セクションで共有する。 -->
-  <canvas class="site-water" aria-hidden="true"></canvas>
 
   <!-- ===== ナビゲーション ===== -->
   <header class="nav" id="nav">
@@ -41,6 +39,7 @@
     <!-- ===== ヒーロー ===== -->
     <section class="hero">
       <div class="container hero__content">
+        <div class="hero__copy">
         <p class="hero__eyebrow">ゲーム・グラフィックスプログラマー</p>
         <h1 class="hero__title">小澤 颯真</h1>
         <p class="hero__romaji">Soma Ozawa</p>
@@ -53,8 +52,13 @@
           </a>
           <a href="https://github.com/souma0527" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
         </div>
+        </div>
+        <!-- 代表作の実画面を、グラフィックの主役として見せる。 -->
+        <figure class="hero__art">
+          <img src="images/orbitbreak-crucible.jpg" alt="ORBIT//BREAKのボス戦のゲーム画面" fetchpriority="high">
+          <figcaption>ORBIT//BREAK</figcaption>
+        </figure>
       </div>
-      <div class="hero__scroll" aria-hidden="true">scroll</div>
     </section>
 
     <!-- ===== About ===== -->
