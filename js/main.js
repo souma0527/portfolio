@@ -282,7 +282,7 @@
 
   // 代表作は学年別一覧のフィルターに関係なく、同じ詳細画面を開く。
   const featured = $("#featured-works");
-  const featuredIds = ["orbit-break", "orbit-engine", "dolly-frame"];
+  const featuredIds = ["shu-pre", "material-editor", "orbit-break", "orbit-engine", "dolly-frame"];
   featured.innerHTML = featuredIds.map((id, order) => {
     const index = works.findIndex(work => work.id === id);
     if (index < 0) return "";
