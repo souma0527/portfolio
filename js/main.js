@@ -482,23 +482,55 @@
   if (!viewer) return;
   const image = viewer.querySelector(".photo-viewer__image");
   const caption = viewer.querySelector("figcaption");
+  const navigation = viewer.querySelector(".photo-viewer__nav");
+  const count = viewer.querySelector(".photo-viewer__count");
   let opener;
   let previousOverflow;
-  document.addEventListener("click", event => {
-    const link = event.target.closest('a[href^="images/"]');
-    const thumbnail = link?.querySelector("img");
-    if (!thumbnail || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    opener = link;
-    previousOverflow = document.body.style.overflow;
+  let photos = [];
+  let index = 0;
+
+  // Read the existing album links to keep captions and original image proportions.
+  const renderPhoto = () => {
+    const link = photos[index];
+    const thumbnail = link.querySelector("img");
     image.src = link.href;
     image.alt = thumbnail.alt;
     caption.textContent = thumbnail.alt;
+    count.textContent = (index + 1) + " / " + photos.length;
+  };
+  const step = amount => {
+    index = (index + amount + photos.length) % photos.length;
+    renderPhoto();
+  };
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="images/"]');
+    const albumControl = event.target.closest(".hobby__album summary, .hobby__single-photo");
+    const trigger = albumControl || link;
+    if (!trigger || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const hobby = trigger.closest(".hobby");
+    photos = hobby ? [...hobby.querySelectorAll("a:has(img)")] : link?.querySelector("img") ? [link] : [];
+    if (!photos.length) return;
+    event.preventDefault();
+    opener = trigger;
+    previousOverflow = document.body.style.overflow;
+    index = Math.max(0, photos.indexOf(link));
+    navigation.hidden = photos.length < 2;
+    renderPhoto();
     viewer.showModal();
     document.body.style.overflow = "hidden";
   });
-  viewer.querySelector("button").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+  viewer.querySelector(".photo-viewer__close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+    const control = event.target.closest("[data-photo-step]");
+    if (control) step(Number(control.dataset.photoStep));
+  });
+  viewer.addEventListener("keydown", event => {
+    if (photos.length < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
   viewer.addEventListener("close", () => {
     document.body.style.overflow = previousOverflow;
     image.removeAttribute("src");

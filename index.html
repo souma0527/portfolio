@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=profile-grid">
+  <link rel="stylesheet" href="css/style.css?v=hobby-gallery">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -112,7 +112,7 @@
                 </div>
               </div>
               <details class="hobby__album">
-                <summary><span>ほかの写真を見る（5枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
+                <summary><span>写真を見る（6枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
                 <div class="hobby__gallery">
                   <a href="images/hobby-expo-1.jpg"><img src="images/hobby-expo-1.jpg" alt="「ありがたいことです展」の入口" loading="lazy"></a>
                   <a href="images/hobby-expo-2.jpg"><img src="images/hobby-expo-2.jpg" alt="「新！そういうことじゃないんだよ展」の入口" loading="lazy"></a>
@@ -131,7 +131,7 @@
                 </div>
               </div>
               <details class="hobby__album">
-                <summary><span>ほかの写真を見る（4枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
+                <summary><span>写真を見る（5枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
                 <div class="hobby__gallery">
                   <a href="images/hobby-shrine-1.jpg"><img src="images/hobby-shrine-1.jpg" alt="櫻木神社の扁額" loading="lazy"></a>
                   <a href="images/hobby-shrine-3.jpg"><img src="images/hobby-shrine-3.jpg" alt="朱塗りの社殿と境内" loading="lazy"></a>
@@ -149,7 +149,7 @@
                 </div>
               </div>
               <details class="hobby__album">
-                <summary><span>ほかの写真を見る（5枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
+                <summary><span>写真を見る（6枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
                 <div class="hobby__gallery">
                   <a href="images/hobby-glamping-2.jpg"><img src="images/hobby-glamping-2.jpg" alt="夕方の山あいのグランピング場" loading="lazy"></a>
                   <a href="images/hobby-glamping-3.jpg"><img src="images/hobby-glamping-3.jpg" alt="森に囲まれたテントサイト" loading="lazy"></a>
@@ -168,7 +168,7 @@
                 </div>
               </div>
               <details class="hobby__album">
-                <summary><span>ほかの写真を見る（5枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
+                <summary><span>写真を見る（6枚）</span><span class="hobby__chevron" aria-hidden="true"></span></summary>
                 <div class="hobby__gallery">
                   <a href="images/hobby-oshi-1.jpg"><img src="images/hobby-oshi-1.jpg" alt="ChroNoiR 5th Anniversary の等身大パネル" loading="lazy"></a>
                   <a href="images/hobby-oshi-3.jpg"><img src="images/hobby-oshi-3.jpg" alt="ChroNoiR 7th Anniversary のロゴ" loading="lazy"></a>
@@ -186,6 +186,7 @@
                   <p>一投ごとにフォームを試し、次の一投で少し変える。その繰り返しが好きです。</p>
                 </div>
               </div>
+              <a class="hobby__single-photo" href="images/hobby-shotput.jpg">写真を見る（1枚）</a>
             </li>
           </ul>
         </section>
@@ -368,7 +369,12 @@
     <figure class="photo-viewer__inner">
       <button class="photo-viewer__close" type="button" aria-label="写真を閉じる" autofocus>×</button>
       <img class="photo-viewer__image" alt="">
-      <figcaption class="photo-viewer__caption"></figcaption>
+      <figcaption class="photo-viewer__caption" aria-live="polite"></figcaption>
+      <div class="photo-viewer__nav" hidden>
+        <button type="button" data-photo-step="-1" aria-label="前の写真">‹</button>
+        <span class="photo-viewer__count"></span>
+        <button type="button" data-photo-step="1" aria-label="次の写真">›</button>
+      </div>
     </figure>
   </dialog>
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
@@ -381,6 +387,6 @@
 
   <script src="js/works.js?v=gallery-update"></script>
   <script src="js/code.js"></script>
-  <script src="js/main.js?v=latest-works"></script>
+  <script src="js/main.js?v=hobby-gallery"></script>
 </body>
 </html>

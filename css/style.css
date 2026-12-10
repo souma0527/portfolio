@@ -699,3 +699,19 @@ main, .footer { position: relative; }
 @media (min-width: 1000px) {
   .hobby-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+/* Keep each row's photo controls at its bottom edge. */
+.hobby-list { align-items: stretch; }
+.hobby-list > .hobby { display: flex; flex-direction: column; min-width: 0; }
+.hobby__story { margin-bottom: 12px; }
+.hobby__album, .hobby__single-photo { margin-top: auto; }
+.hobby__single-photo { display: flex; align-items: center; border-top: 1px solid var(--line); padding-block: 10px; font-size: .86rem; }
+.hobby__album summary:hover, .hobby__single-photo:hover { color: var(--accent); }
+.photo-viewer__nav { display: flex; gap: 18px; align-items: center; }
+.photo-viewer__nav[hidden] { display: none; }
+.photo-viewer__nav button { min-width: 48px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: #fff; font-size: 1.5rem; cursor: pointer; }
+.photo-viewer__count { font-variant-numeric: tabular-nums; }
+.photo-viewer__image { width: min(1100px, calc(100vw - 48px)); height: min(70dvh, 740px); object-fit: contain; }
+@media (max-height: 550px) {
+  .photo-viewer__image { height: 56dvh; }
+}
