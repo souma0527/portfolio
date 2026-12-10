@@ -202,8 +202,8 @@
     </div>
     <p>FeatureBench · 1920×1080 · Release · VSyncなし · 可変タイムステップ · 各300フレーム。p95は95%のフレームが収まる時間です。</p>
     <div class="engine-frames">
-      <figure><a href="images/orbit-lod-off.png" target="_blank" rel="noopener"><img src="images/orbit-lod-off.png" alt="LOD無効時に描画した4つの球" loading="lazy"></a><figcaption>無効 · 24,576三角形</figcaption></figure>
-      <figure><a href="images/orbit-lod-on.png" target="_blank" rel="noopener"><img src="images/orbit-lod-on.png" alt="遠くの3球にLODを適用した実際の描画" loading="lazy"></a><figcaption>有効 · 11,608三角形</figcaption></figure>
+      <figure><a href="images/orbit-lod-off.png"><img src="images/orbit-lod-off.png" alt="LOD無効時に描画した4つの球" loading="lazy"></a><figcaption>無効 · 24,576三角形</figcaption></figure>
+      <figure><a href="images/orbit-lod-on.png"><img src="images/orbit-lod-on.png" alt="遠くの3球にLODを適用した実際の描画" loading="lazy"></a><figcaption>有効 · 11,608三角形</figcaption></figure>
     </div>
     <p>比較画像は別の4球シーンで保存した実フレーム（30・60）。遠くの3球を差し替え、画像のPSNRは53.19 dB、差分は125画素でした。</p>
   </figure>
@@ -228,8 +228,8 @@
       <div><span>2段階GPU方式</span><span class="bench-bar bench-bar--on" style="--value:0%"></span><b>0画素</b></div>
     </div>
     <div class="engine-frames">
-      <figure><a href="images/orbit-culling-off.png" target="_blank" rel="noopener"><img src="images/orbit-culling-off.png" alt="壁の横を移動中のカリング無効フレーム" loading="lazy"></a><figcaption>カリング無効 · フレーム115</figcaption></figure>
-      <figure><a href="images/orbit-culling-on.png" target="_blank" rel="noopener"><img src="images/orbit-culling-on.png" alt="同一視点を2段階GPUカリング有効で描いたフレーム" loading="lazy"></a><figcaption>2段階GPU方式 · フレーム145（同じカメラ位置）</figcaption></figure>
+      <figure><a href="images/orbit-culling-off.png"><img src="images/orbit-culling-off.png" alt="壁の横を移動中のカリング無効フレーム" loading="lazy"></a><figcaption>カリング無効 · フレーム115</figcaption></figure>
+      <figure><a href="images/orbit-culling-on.png"><img src="images/orbit-culling-on.png" alt="同一視点を2段階GPUカリング有効で描いたフレーム" loading="lazy"></a><figcaption>2段階GPU方式 · フレーム145（同じカメラ位置）</figcaption></figure>
     </div>
     <p>RenderFeatureCheckで、無効時を基準に同じカメラ移動の30フレームを比較。固定視点でも判定対象204個のうち200個を除外し、画像差分は0画素でした。</p>
   </section>
@@ -475,4 +475,33 @@
     update();
   }).observe(canvas);
   document.addEventListener("visibilitychange", update);
+})();
+
+(() => {
+  const viewer = document.querySelector("#photo-viewer");
+  if (!viewer) return;
+  const image = viewer.querySelector(".photo-viewer__image");
+  const caption = viewer.querySelector("figcaption");
+  let opener;
+  let previousOverflow;
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="images/"]');
+    const thumbnail = link?.querySelector("img");
+    if (!thumbnail || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    previousOverflow = document.body.style.overflow;
+    image.src = link.href;
+    image.alt = thumbnail.alt;
+    caption.textContent = thumbnail.alt;
+    viewer.showModal();
+    document.body.style.overflow = "hidden";
+  });
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", () => {
+    document.body.style.overflow = previousOverflow;
+    image.removeAttribute("src");
+    opener?.focus({ preventScroll: true });
+  });
 })();

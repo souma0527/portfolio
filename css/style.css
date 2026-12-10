@@ -568,3 +568,11 @@ main, .footer { position: relative; }
   5% { opacity: .85; }
   28%, 100% { transform: translateX(115%); opacity: 0; }
 }
+
+/* Keep the original image proportions on narrow screens and short viewports. */
+.photo-viewer { margin: auto; max-width: calc(100% - 24px); max-height: calc(100% - 24px); border: 0; background: transparent; color: #fff; }
+.photo-viewer::backdrop { background: rgb(0 0 0 / .88); }
+.photo-viewer__inner { display: grid; justify-items: center; gap: 8px; padding: 10px; }
+.photo-viewer__image { max-width: min(1100px, calc(100vw - 48px)); max-height: 72dvh; object-fit: contain; border-radius: 6px; }
+.photo-viewer__caption { text-align: center; font-size: .85rem; }
+.photo-viewer__close { justify-self: end; min-width: 44px; min-height: 44px; border: 1px solid #999; border-radius: 50%; background: #181818; font-size: 1.5rem; cursor: pointer; }
