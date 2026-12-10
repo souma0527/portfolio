@@ -33,6 +33,8 @@ window.WORKS = [
   {
     "title": "Shu-pre（就職作品・制作中）",
     "id": "shu-pre",
+    "thumb": "images/shu-pre-crossing.jpg",
+    "images": ["images/shu-pre-crossing.jpg"],
     "subtitle": "田園マップの景観と描画環境を担当したチーム制作",
     "year": "2026 / 3年",
     "category": "ゲーム",
@@ -71,6 +73,8 @@ window.WORKS = [
   {
     "title": "マテリアルエディター",
     "id": "material-editor",
+    "thumb": "images/material-editor-ceramic.jpg",
+    "images": ["images/material-editor-ceramic.jpg", "images/material-editor-concrete.jpg"],
     "subtitle": "Direct3D 11 / 12対応のPBRマテリアル制作ツール",
     "year": "2026 / 3年",
     "category": "グラフィックス",
