@@ -637,3 +637,12 @@ main, .footer { position: relative; }
   42% { transform: translate(1%, -1%); opacity: .5; }
   74% { transform: translate(5%, -5%); opacity: .28; }
 }
+
+
+/* Keep the portrait next to the introduction on wider screens. */
+.about { display: grid; grid-template-columns: clamp(130px, 16vw, 190px) minmax(0, 1fr); gap: clamp(18px, 3vw, 38px); align-items: start; }
+.about__portrait { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+@media (max-width: 880px) {
+  .about { grid-template-columns: 1fr; }
+  .about__portrait { width: min(145px, 45vw); }
+}
