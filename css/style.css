@@ -150,31 +150,23 @@ button { font: inherit; color: inherit; }
 .fact { padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .fact dt { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
 .fact dd { font-weight: 500; }
-/* フォルダー名をタップすると、写真だけをグリッドで展開する。 */
-.hobbies { margin-top: clamp(48px, 7vw, 88px); padding-top: 32px; border-top: 1px solid var(--line); }
-.hobbies__title { font-size: clamp(1.35rem, 2vw, 1.7rem); margin-bottom: 20px; }
-.hobby-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
-.hobby__album { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.hobby__album[open] { border-color: rgba(var(--accent-rgb), .45); }
-.hobby__album summary { display: flex; align-items: center; gap: 15px; padding: 14px 16px; min-height: 72px; cursor: pointer; list-style: none; }
+/* Let the photo and its story read together on wide and narrow screens. */
+.hobbies { margin-top: clamp(40px, 7vw, 80px); }
+.hobbies__title { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 20px; }
+.hobby-list { list-style: none; display: grid; gap: 16px; }
+.hobby { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 2.5vw, 24px); }
+.hobby__story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(14px, 3vw, 38px); align-items: center; }
+.hobby__story h4 { font-size: clamp(1.03rem, 2.2vw, 1.38rem); line-height: 1.55; }
+.hobby__story p { color: var(--muted); margin-top: 7px; font-size: .94rem; }
+.hobby__cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; }
+.hobby__album { margin-top: 12px; border-top: 1px solid var(--line); }
+.hobby__album summary { display: flex; align-items: center; gap: 12px; padding-block: 10px; cursor: pointer; list-style: none; font-size: .86rem; }
 .hobby__album summary::-webkit-details-marker { display: none; }
-.hobby__album summary:hover { background: rgba(var(--accent-rgb), .07); }
-.hobby__album summary:focus-visible, .hobby__gallery a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-.hobby__folder { flex: 0 0 42px; height: 33px; position: relative; }
-.hobby__folder::before, .hobby__folder::after { content: ""; position: absolute; border-radius: 4px; }
-.hobby__folder::before { inset: 0 3px 5px 0; background: #4a4a4a; clip-path: polygon(0 0, 42% 0, 55% 22%, 100% 22%, 100% 100%, 0 100%); }
-.hobby__folder::after { inset: 10px 0 0 0; background: linear-gradient(150deg, #535353, #181818); }
-.hobby__label { display: grid; min-width: 0; }
-.hobby__name { font-size: .98rem; overflow-wrap: anywhere; }
-.hobby__count, .hobby__note, .hobby__caption { color: var(--muted); font-size: .8rem; }
-.hobby__chevron { flex: 0 0 8px; height: 8px; margin-inline: auto 3px; border: solid var(--muted); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.hobby__chevron { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .hobby__album[open] .hobby__chevron { transform: rotate(225deg); }
-.hobby__body { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
-.hobby__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.hobby__gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
-.hobby__gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hobby__caption { margin-top: 10px; }
-@media (max-width: 640px) { .hobby-list { grid-template-columns: minmax(0, 1fr); } }
+.hobby__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hobby__gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+@media (max-width: 560px) { .hobby__story { grid-template-columns: 1fr; } .hobby__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; gap: 32px; }
   .about__avatar { width: 160px; font-size: 2.4rem; }
@@ -476,10 +468,12 @@ main, .footer { position: relative; }
   .bench-chart > div { gap: 5px; }
 }
 
-/* Preview photos fit beside the folder title and disappear when the gallery opens. */
-.hobby__previews { display: flex; flex: none; gap: 4px; margin-inline-start: auto; }
-.hobby__previews img { width: clamp(32px, 10vw, 52px); aspect-ratio: 1; object-fit: cover; border-radius: 5px; }
-.hobby__previews + .hobby__chevron { margin-inline-start: 0; }
-.hobby__album[open] .hobby__previews { display: none; }
-.hobby__album[open] .hobby__chevron { margin-inline-start: auto; }
-@media (max-width: 360px) { .hobby__album summary { gap: 9px; } }
+/* Opaque reading surfaces keep the water out of text and controls. */
+.hero { min-height: auto; padding: calc(var(--nav-h) + clamp(24px, 7vw, 84px)) 0 clamp(28px, 6vw, 70px); }
+.hero__content { padding: clamp(19px, 5vw, 58px); background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
+.hero__content > :is(.hero__eyebrow, .hero__title, .hero__romaji, .hero__lead) { text-shadow: none; }
+.hero__featured { margin-top: 24px; }
+.hero__scroll { display: none; }
+.about { display: block; max-width: 760px; }
+.section { padding-block: clamp(32px, 7vw, 80px); }
+.section > .container, .footer__inner { background: #fff; }
