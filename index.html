@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=hobby-gallery">
+  <link rel="stylesheet" href="css/style.css?v=career-skills">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -33,9 +33,9 @@
       </button>
       <ul class="nav__links" id="nav-links">
         <li><a href="#about">自己紹介</a></li>
+        <li><a href="#history">経歴</a></li>
         <li><a href="#works">作品</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#history">History</a></li>
+        <li><a href="#skills">スキル</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -193,86 +193,13 @@
       </div>
     </section>
 
-    <!-- ===== Works ===== -->
-    <section class="section section--alt" id="works">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="section__num">02 / Works</p>
-          <h2 class="section__title">作品</h2>
-          <p class="section__desc">カードをクリックすると詳細（動画・技術ポイント）が表示されます。</p>
-        </div>
-        <div class="filters reveal" id="filters" role="tablist" aria-label="作品の絞り込み"></div>
-        <div class="grades" id="works-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="section__num">03 / Skills</p>
-          <h2 class="section__title">スキル</h2>
-          <p class="section__desc">「主に使用」と「経験あり」の2段階で書いています。</p>
-        </div>
-        <div class="skills">
-          <div class="skill-group reveal">
-            <h3>Languages</h3>
-            <p class="skill-tier">主に使用</p>
-            <ul class="chips">
-              <li class="chip chip--main">C++</li>
-              <li class="chip chip--main">C</li>
-              <li class="chip chip--main">C#</li>
-              <li class="chip chip--main">HLSL</li>
-            </ul>
-            <p class="skill-tier">経験あり</p>
-            <ul class="chips">
-              <li class="chip">Lua</li>
-              <li class="chip">Java</li>
-              <li class="chip">JavaScript</li>
-              <li class="chip">HTML / CSS</li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Graphics &amp; Libraries</h3>
-            <p class="skill-tier">主に使用</p>
-            <ul class="chips">
-              <li class="chip chip--main">DirectX 11</li>
-              <li class="chip chip--main">DirectX 12</li>
-              <li class="chip chip--main">Dear ImGui</li>
-            </ul>
-            <p class="skill-tier">経験あり</p>
-            <ul class="chips">
-              <li class="chip">XAudio2</li>
-              <li class="chip">DirectXTex</li>
-              <li class="chip">DXライブラリ</li>
-              <li class="chip">Box2D</li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Engines &amp; Tools</h3>
-            <p class="skill-tier">主に使用</p>
-            <ul class="chips">
-              <li class="chip chip--main">Visual Studio</li>
-              <li class="chip chip--main">Unity</li>
-              <li class="chip chip--main">Git / GitHub</li>
-              <li class="chip chip--main">Codex</li>
-            </ul>
-            <p class="skill-tier">経験あり</p>
-            <ul class="chips">
-              <li class="chip">Unreal Engine</li>
-              <li class="chip">Maya</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== History ===== -->
     <section class="section section--alt" id="history">
       <div class="container">
         <div class="section__head reveal">
-          <p class="section__num">04 / History</p>
+          <p class="section__num">02 / History</p>
           <h2 class="section__title">経歴</h2>
+          <p class="section__desc">HAL東京でゲーム制作を始め、自作エンジンの開発や、チームで使う制作ツールづくりに取り組んできました。</p>
         </div>
         <ol class="timeline">
           <li class="reveal">
@@ -297,8 +224,8 @@
           </li>
           <li class="reveal">
             <time>2026.03 – 09</time>
-            <h3>ゲームジャムでチーム「田中雅虎のゲーム作るには」を結成 <span class="tl-award">神ゲー創造主エボリューション 第一次審査通過ノミネート</span></h3>
-            <p>進級前のゲームジャムで結成し、以後半年間、写真で地形を作る2Dアクションパズル「DollyFrame」を制作。</p>
+            <h3>ゲームジャムから「DollyFrame」をチーム制作 <span class="tl-award">神ゲー創造主エボリューション 第一次審査通過ノミネート</span></h3>
+            <p>ゲームジャムで結成したチームで、写真で地形を作る2Dアクションパズルを半年間制作。プレイ中に試せるマップエディターを担当。</p>
           </li>
           <li class="reveal">
             <time>2026.04 – 09</time>
@@ -334,7 +261,83 @@
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
+        <!-- ===== Works ===== -->
+    <section class="section section--alt" id="works">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__num">03 / Works</p>
+          <h2 class="section__title">作品</h2>
+          <p class="section__desc">カードをクリックすると詳細（動画・技術ポイント）が表示されます。</p>
+        </div>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="作品の絞り込み"></div>
+        <div class="grades" id="works-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__num">04 / Skills</p>
+          <h2 class="section__title">スキル</h2>
+        </div>
+        <div class="skills">
+          <div class="skill-group reveal">
+            <h3>プログラミング</h3>
+            <p class="skill-example">OrbitEngineではC++とHLSLで描画を実装。Unityの拠点防衛アクションではC#で敵の行動を作りました。</p>
+            <p class="skill-tier">主に使用</p>
+            <ul class="chips">
+              <li class="chip chip--main">C++</li>
+              <li class="chip chip--main">C</li>
+              <li class="chip chip--main">C#</li>
+              <li class="chip chip--main">HLSL</li>
+            </ul>
+            <p class="skill-tier">経験あり</p>
+            <ul class="chips">
+              <li class="chip">Lua</li>
+              <li class="chip">Java</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">HTML / CSS</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>リアルタイム描画</h3>
+            <p class="skill-example">Shu-preではDirectX 11で田園マップの描画を統合。OrbitEngineではDirectX 12のGPUカリングを実装・検証しました。</p>
+            <p class="skill-tier">主に使用</p>
+            <ul class="chips">
+              <li class="chip chip--main">DirectX 11</li>
+              <li class="chip chip--main">DirectX 12</li>
+              <li class="chip chip--main">Dear ImGui</li>
+            </ul>
+            <p class="skill-tier">経験あり</p>
+            <ul class="chips">
+              <li class="chip">XAudio2</li>
+              <li class="chip">DirectXTex</li>
+              <li class="chip">DXライブラリ</li>
+              <li class="chip">Box2D</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>制作ツール</h3>
+            <p class="skill-example">マテリアルエディターではDear ImGuiで編集画面を実装。DollyFrameではプレイ中に使えるマップエディターを担当しました。</p>
+            <p class="skill-tier">主に使用</p>
+            <ul class="chips">
+              <li class="chip chip--main">Visual Studio</li>
+              <li class="chip chip--main">Unity</li>
+              <li class="chip chip--main">Git / GitHub</li>
+              <li class="chip chip--main">Codex</li>
+            </ul>
+            <p class="skill-tier">経験あり</p>
+            <ul class="chips">
+              <li class="chip">Unreal Engine</li>
+              <li class="chip">Maya</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ===== Contact ===== -->
     <section class="section contact" id="contact">
       <div class="container reveal">
         <p class="section__num">05 / Contact</p>

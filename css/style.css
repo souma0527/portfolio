@@ -715,3 +715,6 @@ main, .footer { position: relative; }
 @media (max-height: 550px) {
   .photo-viewer__image { height: 56dvh; }
 }
+
+/* Show project examples next to the skills they demonstrate. */
+.skill-example { color: var(--muted); font-size: .88rem; line-height: 1.7; margin-block: 6px 16px; }
