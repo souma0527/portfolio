@@ -1,0 +1,16 @@
+run.completed=PASS
+frames.loaded=PASS
+gpu_culling.active=PASS
+gpu_culling.tested=204.000000
+gpu_culling.frustum_culled=0.000000
+gpu_culling.occluded=200.000000
+gpu_culling.late_drawn=0.000000
+gpu_culling.drawn=4.000000
+gpu_culling.culls_hidden=PASS
+gpu_culling.still_different_pixels=0.000000
+gpu_culling.still_identical=PASS
+gpu_culling.moving_total_different_pixels=0.000000
+gpu_culling.moving_no_popping=PASS
+diagnostics.clean=PASS
+frames=165
+result=PASS

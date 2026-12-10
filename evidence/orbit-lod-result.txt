@@ -1,0 +1,14 @@
+lod.off_uses_full_mesh=PASS
+lod.replaced_meshes=3.000000
+lod.triangles_off=24576.000000
+lod.triangles_on=11608.000000
+lod.far_spheres_switch=PASS
+lod.fewer_triangles=PASS
+run.completed=PASS
+frames.loaded=PASS
+lod.image_psnr_db=53.192449
+lod.different_pixels=125.000000
+lod.looks_the_same=PASS
+diagnostics.clean=PASS
+frames=70
+result=PASS

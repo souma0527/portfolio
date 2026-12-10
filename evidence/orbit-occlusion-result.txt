@@ -1,0 +1,15 @@
+occlusion.off_draws_all=PASS
+occlusion.tested=204.000000
+occlusion.culled=200.000000
+occlusion.rendered_meshes=4.000000
+occlusion.culls_hidden=PASS
+run.completed=PASS
+frames.loaded=PASS
+occlusion.still_different_pixels=0.000000
+occlusion.still_identical=PASS
+occlusion.moving_worst_different_pixels=143.000000
+occlusion.moving_total_different_pixels=1124.000000
+occlusion.moving_small_popping=PASS
+diagnostics.clean=PASS
+frames=165
+result=PASS

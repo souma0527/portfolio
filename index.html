@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小澤 颯真 | Game &amp; Graphics Programmer</title>
+  <meta name="description" content="ゲーム・グラフィックスプログラマー 小澤 颯真 のポートフォリオ">
+  <meta property="og:title" content="小澤 颯真 | Portfolio">
+  <meta property="og:description" content="ゲーム・グラフィックスプログラマーのポートフォリオ">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191919'/%3E%3Cpath d='M9 11l5 5-5 5M16 21h7' stroke='%23ffffff' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- 水面をビューポートに固定して全セクションで共有する。 -->
+  <canvas class="site-water" aria-hidden="true"></canvas>
+
+  <!-- ===== ナビゲーション ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo">&gt;_ <span>ozawa</span>soma</a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== ヒーロー ===== -->
+    <section class="hero">
+      <div class="container hero__content">
+        <p class="hero__eyebrow">// Game &amp; Graphics Programmer</p>
+        <h1 class="hero__title">Hello, I'm<br><span class="grad">小澤 颯真</span></h1>
+        <p class="hero__romaji">Soma Ozawa</p>
+        <p class="hero__lead">
+          C++ と DirectX 11 / 12 で、ゲームエンジンからゲームまでを自作しています。<br>
+          「見て気持ちいい」を、コードで組み立てるのが好きです。
+        </p>
+        <!-- 代表作の詳細をトップから直接開く。 -->
+        <div class="hero__actions hero__featured" id="featured-works" aria-label="代表作"></div>
+        <div class="hero__actions">
+          <a href="#works" class="btn btn--primary">作品を見る
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a href="https://github.com/souma0527" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">scroll</div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__num">01 / About</p>
+          <h2 class="section__title">自己紹介</h2>
+        </div>
+        <div class="about reveal">
+          <div class="about__avatar">
+            <!-- 顔写真やアイコンを使う場合: <img src="images/avatar.jpg" alt="小澤 颯真"> -->
+            <span>OS</span>
+          </div>
+          <div class="about__text">
+            <p>
+              はじめまして、<strong>小澤 颯真</strong>（おざわ そうま）です。HAL東京 ゲーム4年制学科 ゲーム制作学部で、
+              ゲーム制作とリアルタイムグラフィックスを学んでいます。
+            </p>
+            <p>
+              DirectX 11 を使った描画エンジンの自作や、シャドウマッピング・パーティクルなどの表現技術に興味があり、
+              「仕組みを理解したうえで、見た目のクオリティを上げる」ことを大切にしています。
+              チーム制作ではプログラマーとして、描画まわりとツール制作を担当することが多いです。
+            </p>
+            <dl class="about__facts">
+              <div class="fact"><dt>所属</dt><dd>HAL東京 ゲーム4年制学科 3年</dd></div>
+              <div class="fact"><dt>志望職種</dt><dd>ゲームプログラマー</dd></div>
+              <div class="fact"><dt>得意分野</dt><dd>グラフィックス / エンジン</dd></div>
+              <div class="fact"><dt>卒業予定</dt><dd>2028年3月</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- 自己紹介の左右カラムから独立させ、趣味カードは全幅を使う。 -->
+        <section class="hobbies" aria-labelledby="hobbies-title">
+          <h3 class="hobbies__title" id="hobbies-title">好きなこと・趣味</h3>
+          <ul class="hobby-list">
+            <li class="hobby">
+              <details class="hobby__album">
+                <summary>
+                  <span class="hobby__folder" aria-hidden="true"></span>
+                  <span class="hobby__label"><strong class="hobby__name">展示会・祭り</strong><span class="hobby__count">写真 6枚</span></span>
+                  <span class="hobby__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="hobby__body">
+                  <p class="hobby__note">人の流れや演出を見て、どう見せると伝わるか（体験の設計）を考えている</p>
+                  <div class="hobby__gallery">
+                    <a href="images/hobby-expo-3.jpg" target="_blank" rel="noopener"><img src="images/hobby-expo-3.jpg" alt="1999展：布スクリーンへの映像投影とミラーの展示" loading="lazy"></a>
+                    <a href="images/hobby-expo-1.jpg" target="_blank" rel="noopener"><img src="images/hobby-expo-1.jpg" alt="「ありがたいことです展」の入口" loading="lazy"></a>
+                    <a href="images/hobby-expo-2.jpg" target="_blank" rel="noopener"><img src="images/hobby-expo-2.jpg" alt="「新！そういうことじゃないんだよ展」の入口" loading="lazy"></a>
+                    <a href="images/hobby-expo-4.jpg" target="_blank" rel="noopener"><img src="images/hobby-expo-4.jpg" alt="1999展：ちゃぶ台とゲーム機を置いた展示" loading="lazy"></a>
+                    <a href="images/hobby-expo-5.jpg" target="_blank" rel="noopener"><img src="images/hobby-expo-5.jpg" alt="1999展：子ども机とクレヨン画の展示" loading="lazy"></a>
+                    <a href="images/hobby-expo-6.jpg" target="_blank" rel="noopener"><img src="images/hobby-expo-6.jpg" alt="1999展：ロッカーと絵コンテの展示" loading="lazy"></a>
+                  </div>
+                  <p class="hobby__caption">写真：ありがたいことです展 ／ 新！そういうことじゃないんだよ展 ／ 1999展 ―存在しないあの日の記憶―</p>
+                </div>
+              </details>
+            </li>
+            <li class="hobby">
+              <details class="hobby__album">
+                <summary>
+                  <span class="hobby__folder" aria-hidden="true"></span>
+                  <span class="hobby__label"><strong class="hobby__name">神社仏閣巡り</strong><span class="hobby__count">写真 5枚</span></span>
+                  <span class="hobby__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="hobby__body">
+                  <p class="hobby__note">建物の空気感や静かな導線を観察するのが好き</p>
+                  <div class="hobby__gallery">
+                    <a href="images/hobby-shrine-2.jpg" target="_blank" rel="noopener"><img src="images/hobby-shrine-2.jpg" alt="杉並木の参道と朱色の鳥居" loading="lazy"></a>
+                    <a href="images/hobby-shrine-1.jpg" target="_blank" rel="noopener"><img src="images/hobby-shrine-1.jpg" alt="櫻木神社の扁額" loading="lazy"></a>
+                    <a href="images/hobby-shrine-3.jpg" target="_blank" rel="noopener"><img src="images/hobby-shrine-3.jpg" alt="朱塗りの社殿と境内" loading="lazy"></a>
+                    <a href="images/hobby-shrine-4.jpg" target="_blank" rel="noopener"><img src="images/hobby-shrine-4.jpg" alt="東照宮の社号標" loading="lazy"></a>
+                    <a href="images/hobby-shrine-5.jpg" target="_blank" rel="noopener"><img src="images/hobby-shrine-5.jpg" alt="石段と木の鳥居" loading="lazy"></a>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li class="hobby">
+              <details class="hobby__album">
+                <summary>
+                  <span class="hobby__folder" aria-hidden="true"></span>
+                  <span class="hobby__label"><strong class="hobby__name">グランピング</strong><span class="hobby__count">写真 6枚</span></span>
+                  <span class="hobby__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="hobby__body">
+                  <p class="hobby__note">制作の合間の気分転換</p>
+                  <div class="hobby__gallery">
+                    <a href="images/hobby-glamping-1.jpg" target="_blank" rel="noopener"><img src="images/hobby-glamping-1.jpg" alt="海辺のドームテント" loading="lazy"></a>
+                    <a href="images/hobby-glamping-2.jpg" target="_blank" rel="noopener"><img src="images/hobby-glamping-2.jpg" alt="夕方の山あいのグランピング場" loading="lazy"></a>
+                    <a href="images/hobby-glamping-3.jpg" target="_blank" rel="noopener"><img src="images/hobby-glamping-3.jpg" alt="森に囲まれたテントサイト" loading="lazy"></a>
+                    <a href="images/hobby-glamping-4.jpg" target="_blank" rel="noopener"><img src="images/hobby-glamping-4.jpg" alt="テントの中のくつろぎスペース" loading="lazy"></a>
+                    <a href="images/hobby-glamping-5.jpg" target="_blank" rel="noopener"><img src="images/hobby-glamping-5.jpg" alt="テントの中のベッド" loading="lazy"></a>
+                    <a href="images/hobby-glamping-6.jpg" target="_blank" rel="noopener"><img src="images/hobby-glamping-6.jpg" alt="焚き火で作るアヒージョ" loading="lazy"></a>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li class="hobby">
+              <details class="hobby__album">
+                <summary>
+                  <span class="hobby__folder" aria-hidden="true"></span>
+                  <span class="hobby__label"><strong class="hobby__name">推し：ChroNoiR（叶・葛葉）</strong><span class="hobby__count">写真 6枚</span></span>
+                  <span class="hobby__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="hobby__body">
+                  <p class="hobby__note">にじさんじの2人組ユニット。周年イベントやコラボカフェに足を運んでいる</p>
+                  <div class="hobby__gallery">
+                    <a href="images/hobby-oshi-2.jpg" target="_blank" rel="noopener"><img src="images/hobby-oshi-2.jpg" alt="ChroNoiR 7th Anniversary の等身大パネル" loading="lazy"></a>
+                    <a href="images/hobby-oshi-1.jpg" target="_blank" rel="noopener"><img src="images/hobby-oshi-1.jpg" alt="ChroNoiR 5th Anniversary の等身大パネル" loading="lazy"></a>
+                    <a href="images/hobby-oshi-3.jpg" target="_blank" rel="noopener"><img src="images/hobby-oshi-3.jpg" alt="ChroNoiR 7th Anniversary のロゴ" loading="lazy"></a>
+                    <a href="images/hobby-oshi-4.jpg" target="_blank" rel="noopener"><img src="images/hobby-oshi-4.jpg" alt="コラボカフェのパフェ" loading="lazy"></a>
+                    <a href="images/hobby-oshi-5.jpg" target="_blank" rel="noopener"><img src="images/hobby-oshi-5.jpg" alt="コラボカフェのドリンク" loading="lazy"></a>
+                    <a href="images/hobby-oshi-6.jpg" target="_blank" rel="noopener"><img src="images/hobby-oshi-6.jpg" alt="叶と葛葉のアクリルスタンド" loading="lazy"></a>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li class="hobby">
+              <details class="hobby__album">
+                <summary>
+                  <span class="hobby__folder" aria-hidden="true"></span>
+                  <span class="hobby__label"><strong class="hobby__name">砲丸投げ</strong><span class="hobby__count">写真 1枚</span></span>
+                  <span class="hobby__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="hobby__body">
+                  <p class="hobby__note">試して直してを繰り返し、小さな改善を積み重ねる姿勢につながっている</p>
+                  <div class="hobby__gallery">
+                    <a href="images/hobby-shotput.jpg" target="_blank" rel="noopener"><img src="images/hobby-shotput.jpg" alt="砲丸を構える投てきフォーム" loading="lazy"></a>
+                  </div>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===== Works ===== -->
+    <section class="section section--alt" id="works">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__num">02 / Works</p>
+          <h2 class="section__title">作品</h2>
+          <p class="section__desc">カードをクリックすると詳細（動画・技術ポイント）が表示されます。</p>
+        </div>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="作品の絞り込み"></div>
+        <div class="grades" id="works-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__num">03 / Skills</p>
+          <h2 class="section__title">スキル</h2>
+          <p class="section__desc">「主に使用」と「経験あり」の2段階で書いています。</p>
+        </div>
+        <div class="skills">
+          <div class="skill-group reveal">
+            <h3>Languages</h3>
+            <p class="skill-tier">主に使用</p>
+            <ul class="chips">
+              <li class="chip chip--main">C++</li>
+              <li class="chip chip--main">C</li>
+              <li class="chip chip--main">C#</li>
+              <li class="chip chip--main">HLSL</li>
+            </ul>
+            <p class="skill-tier">経験あり</p>
+            <ul class="chips">
+              <li class="chip">Lua</li>
+              <li class="chip">Java</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">HTML / CSS</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Graphics &amp; Libraries</h3>
+            <p class="skill-tier">主に使用</p>
+            <ul class="chips">
+              <li class="chip chip--main">DirectX 11</li>
+              <li class="chip chip--main">DirectX 12</li>
+              <li class="chip chip--main">Dear ImGui</li>
+            </ul>
+            <p class="skill-tier">経験あり</p>
+            <ul class="chips">
+              <li class="chip">XAudio2</li>
+              <li class="chip">DirectXTex</li>
+              <li class="chip">DXライブラリ</li>
+              <li class="chip">Box2D</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Engines &amp; Tools</h3>
+            <p class="skill-tier">主に使用</p>
+            <ul class="chips">
+              <li class="chip chip--main">Visual Studio</li>
+              <li class="chip chip--main">Unity</li>
+              <li class="chip chip--main">Git / GitHub</li>
+              <li class="chip chip--main">Codex</li>
+            </ul>
+            <p class="skill-tier">経験あり</p>
+            <ul class="chips">
+              <li class="chip">Unreal Engine</li>
+              <li class="chip">Maya</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== History ===== -->
+    <section class="section section--alt" id="history">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__num">04 / History</p>
+          <h2 class="section__title">経歴</h2>
+        </div>
+        <ol class="timeline">
+          <li class="reveal">
+            <time>2024.04</time>
+            <h3>HAL東京 ゲーム4年制学科 ゲーム制作学部 入学</h3>
+            <p>1年間で C 言語の基礎と Unity の使い方を学び、ゲーム制作に取り組む。</p>
+          </li>
+          <li class="reveal">
+            <time>2025.03</time>
+            <h3>オリジナル TPS 学内コンペ <span class="tl-award">構成力賞</span></h3>
+            <p>Unity で制作した、拠点を守る TPS で受賞。3校合同コンテスト（1年冬）にも出展。</p>
+          </li>
+          <li class="reveal">
+            <time>2025.04 – 06</time>
+            <h3>DirectX で 2D の基礎を学ぶ</h3>
+            <p>描画の仕組みを学びながら、二次元配列で盤面を管理する CPU 対戦テトリスを制作。</p>
+          </li>
+          <li class="reveal">
+            <time>2025.09 – 2026.03</time>
+            <h3>DirectX で 3D の基礎を学ぶ</h3>
+            <p>2年次の締めくくりに、DirectX 11 で2Dアクション「BloomShift」を制作。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.03 – 09</time>
+            <h3>ゲームジャムでチーム「田中雅虎のゲーム作るには」を結成 <span class="tl-award">神ゲー創造主エボリューション 第一次審査通過ノミネート</span></h3>
+            <p>進級前のゲームジャムで結成し、以後半年間、写真で地形を作る2Dアクションパズル「DollyFrame」を制作。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.04 – 09</time>
+            <h3>ゲーム数学を使った GPU パーティクルとシェーダープログラミングを学ぶ</h3>
+            <p>3年前期の学びをもとに、個人でパーティクルエディターを制作。同時並行でシェーダープログラミングを学ぶ。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.09</time>
+            <h3>3校合同コンテスト 3年夏「ORBIT//BREAK」<span class="tl-award">技術力賞</span></h3>
+            <p>C++ / DirectX 11 の自作エンジン「OrbitEngine」の上に、3ステージ・ボス戦つきの3Dシューティングを制作。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.09 –</time>
+            <h3>OrbitEngine を DirectX 12 へ移行</h3>
+            <p>レイトレーシング、メッシュシェーダー、物理、AI、エディタなどを追加し、汎用エンジンとして拡張中。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.10</time>
+            <h3>企業のインターンシップに参加（約1か月）</h3>
+            <p>PC・モニターのキッティングに加え、マンションに出向いて LAN ケーブル、ルーター、ハブの交換や修理を担当。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.10 –</time>
+            <h3>魔法陣を組み立てるゲーム「魔導工房」を制作中</h3>
+            <p>OrbitEngine の上で、魔法文字を陣にはめて魔法を作る仕組みを言語として設計・実装。</p>
+          </li>
+          <li class="reveal">
+            <time>2026.11</time>
+            <h3>シャドウボリュームの実装 / DirectX 11 入門教材の作成</h3>
+            <p>授業でステンシルシャドウを実装。並行して、学んだ内容を人に説明できる教材としてまとめ始める。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <div class="container reveal">
+        <p class="section__num">05 / Contact</p>
+        <h2 class="contact__title">Let's talk.</h2>
+        <p class="contact__lead">作品についてのご質問や、選考に関するご連絡はこちらからお願いします。</p>
+        <a class="contact__mail" href="mailto:ths40715@hal.ac.jp">ths40715@hal.ac.jp</a>
+        <div class="socials">
+          <a class="social" href="https://github.com/souma0527" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <a class="social" href="https://x.com/souma_0527" target="_blank" rel="noopener" aria-label="X @souma_0527">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="social" href="mailto:ths40715@hal.ac.jp" aria-label="メール">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>&copy; <span id="year"></span> Soma Ozawa</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ===== 作品詳細モーダル ===== -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button class="modal__close" id="modal-close" aria-label="閉じる">&times;</button>
+      <div class="modal__media" id="modal-media"></div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="js/works.js"></script>
+  <script src="js/code.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
