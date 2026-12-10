@@ -686,3 +686,16 @@ main, .footer { position: relative; }
   .profile-details__list { grid-template-columns: 1fr; }
   .profile-details__list > div { grid-template-columns: 84px minmax(0, 1fr); }
 }
+
+/* 横幅のある画面では、閉じた趣味カードを一度に見渡せる。 */
+@media (min-width: 761px) {
+  .hobby-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+  .hobby { padding: 12px; }
+  .hobby__story { grid-template-columns: 1fr; gap: 10px; }
+  .hobby__story h4 { font-size: 1rem; }
+  .hobby__story p { font-size: .86rem; line-height: 1.65; }
+  .hobby__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .hobby-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
